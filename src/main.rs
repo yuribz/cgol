@@ -246,7 +246,7 @@ fn clear(grid: &mut GridArray) {
 }
 
 enum Event {
-    Exit(u32),
+    Exit(i32),
     Clear
 }
 
@@ -285,7 +285,7 @@ async fn main() {
             controls(&mut settings, &mut events);
             for event in events.drain(..) {
                 match event {
-                    Event::Exit(_) => break 'main 0,
+                    Event::Exit(code) => break 'main code,
                     Event::Clear => clear(&mut grid),
                 }
             }
